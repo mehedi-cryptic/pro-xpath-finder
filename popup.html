@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { width: 320px; font-family: 'Segoe UI', sans-serif; padding: 15px; background: #121212; color: #e0e0e0; margin: 0; }
+    .header { font-size: 11px; color: #00ff88; letter-spacing: 1px; font-weight: bold; margin-bottom: 8px; text-transform: uppercase; }
+    .result-box { background: #1e1e1e; padding: 12px; border-radius: 6px; word-break: break-all; font-family: 'Consolas', monospace; border: 1px solid #333; min-height: 40px; font-size: 13px; color: #fff; margin-bottom: 12px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.5); }
+    button { width: 100%; padding: 10px; background: #00ff88; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; color: #121212; transition: 0.2s; margin-bottom: 8px; }
+    button:hover { background: #00cc6e; transform: translateY(-1px); }
+    .secondary-btn { background: transparent; border: 1px solid #444; color: #888; margin-top: 5px; }
+    .secondary-btn:hover { border-color: #00ff88; color: #00ff88; background: rgba(0, 255, 136, 0.05); }
+    .history-section { margin-top: 15px; border-top: 1px solid #333; padding-top: 15px; }
+    .history-item { background: #1e1e1e; padding: 8px; margin-top: 6px; border-radius: 4px; font-size: 11px; cursor: pointer; border-left: 3px solid #333; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: 0.2s; }
+    .history-item:hover { border-left-color: #00ff88; background: #252525; }
+    .toast { position: fixed; bottom: -40px; left: 50%; transform: translateX(-50%); background: #00ff88; color: #000; padding: 6px 15px; border-radius: 20px; font-size: 11px; font-weight: bold; transition: 0.3s; z-index: 100; }
+    .toast.show { bottom: 20px; }
+  </style>
+</head>
+<body>
+  <div class="header">Current XPath</div>
+  <div id="xpath-display" class="result-box">Right-click an element on the page...</div>
+  <button id="copy-btn">COPY TO CLIPBOARD</button>
+
+  <div class="history-section">
+    <div class="header">Recent History</div>
+    <div id="history-list"></div>
+    <button id="download-btn" class="secondary-btn">EXPORT HISTORY (CSV)</button>
+  </div>
+
+  <div id="copy-toast" class="toast">COPIED!</div>
+  <script src="popup.js"></script>
+</body>
+</html>
